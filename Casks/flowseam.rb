@@ -1,6 +1,6 @@
 cask "flowseam" do
-  version "0.1.4"
-  sha256 "4cb9f4bc256407ffd14fb05437b8bbbb0a64ebd5d42dc816c11366a5459ef960"
+  version "0.1.5"
+  sha256 "c1bdb34f13d31b66f96ce0ee07ca784d739aa2b4c0392ce27a29950ed649725b"
 
   url "https://github.com/operonlab/flowseam/releases/download/v#{version}/Flowseam-#{version}-macos.zip"
   name "Flowseam"
