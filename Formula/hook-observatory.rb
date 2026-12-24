@@ -1,28 +1,28 @@
 class HookObservatory < Formula
   desc "Hook executor that guards what coding agents run"
   homepage "https://github.com/operonlab/hook-observatory"
-  version "0.3.0"
+  version "0.3.1"
   license "MIT"
 
   depends_on "jq" # install.sh merges ~/.claude/settings.json with it
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.0/hook-observatory-0.3.0-darwin-arm64.tar.gz"
-      sha256 "1e639877982c6cb5c7a42ac5eb6a0dde5e1301b8ad28416f713abbe298c09fee"
+      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.1/hook-observatory-0.3.1-darwin-arm64.tar.gz"
+      sha256 "5c4ba2b1d343358390d3c5fb21a9b1a9b16a3463e538f554c002294259bcdbd0"
     else
-      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.0/hook-observatory-0.3.0-darwin-amd64.tar.gz"
-      sha256 "0caf354abc674878449f6b6ea766e86077fca90324fb34e2262a75b1436d30a9"
+      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.1/hook-observatory-0.3.1-darwin-amd64.tar.gz"
+      sha256 "ba6226756428b4a4cf9affff30abb117ea34be69a5a9a4f6d26e2de8300fbb36"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.0/hook-observatory-0.3.0-linux-arm64.tar.gz"
-      sha256 "8e43e531b1118a41f96277f46e4b5aff583c4835455e1ffefd923636a374220b"
+      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.1/hook-observatory-0.3.1-linux-arm64.tar.gz"
+      sha256 "81ba3ac075461d5baa03a6344ca2ddd2bfca2fe53c3304a775e4c6484a9f8398"
     else
-      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.0/hook-observatory-0.3.0-linux-amd64.tar.gz"
-      sha256 "79fbe09007ce95975cfbf282412d2bf915b8b727623dd31a00b8bfce5ad54493"
+      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.1/hook-observatory-0.3.1-linux-amd64.tar.gz"
+      sha256 "d24960ec43077960a2c98eb98475957d0626178030745362b57285157c3b4e0e"
     end
   end
 
