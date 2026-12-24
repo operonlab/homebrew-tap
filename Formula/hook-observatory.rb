@@ -1,77 +1,59 @@
 class HookObservatory < Formula
-  desc "Go-native hook executor for Claude Code (formerly Python)"
+  desc "Hook executor that guards what coding agents run"
   homepage "https://github.com/operonlab/hook-observatory"
-  version "0.2.1"
+  version "0.3.0"
   license "MIT"
 
-  depends_on "jq" # install.sh manipulates ~/.claude/settings.json with jq
+  depends_on "jq" # install.sh merges ~/.claude/settings.json with it
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/operonlab/hook-observatory/releases/download/v0.2.1/hook-observatory-darwin-arm64"
-      sha256 "6f6ea66f0de7c17fd5d95210b38585ce67a63df8de9a8828e525ca78001ed19f"
+      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.0/hook-observatory-0.3.0-darwin-arm64.tar.gz"
+      sha256 "1e639877982c6cb5c7a42ac5eb6a0dde5e1301b8ad28416f713abbe298c09fee"
     else
-      url "https://github.com/operonlab/hook-observatory/releases/download/v0.2.1/hook-observatory-darwin-amd64"
-      sha256 "a0514a12c96748fa53c46b037ebebe69a05288470f47822b177f527aa4d2f8c3"
+      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.0/hook-observatory-0.3.0-darwin-amd64.tar.gz"
+      sha256 "0caf354abc674878449f6b6ea766e86077fca90324fb34e2262a75b1436d30a9"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/operonlab/hook-observatory/releases/download/v0.2.1/hook-observatory-linux-arm64"
-      sha256 "adba25170dd8592df4f452369452f2bf07b11234658950196a236db1db37c165"
+      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.0/hook-observatory-0.3.0-linux-arm64.tar.gz"
+      sha256 "8e43e531b1118a41f96277f46e4b5aff583c4835455e1ffefd923636a374220b"
     else
-      url "https://github.com/operonlab/hook-observatory/releases/download/v0.2.1/hook-observatory-linux-amd64"
-      sha256 "b4a7e8cd80ecad7011ba71c88008f18d95f7551ce76f020b6859dcee96d246c5"
+      url "https://github.com/operonlab/hook-observatory/releases/download/v0.3.0/hook-observatory-0.3.0-linux-amd64.tar.gz"
+      sha256 "79fbe09007ce95975cfbf282412d2bf915b8b727623dd31a00b8bfce5ad54493"
     end
   end
 
   def install
-    # The release asset is a single binary file (no archive); rename and place.
-    bin.install Dir["*"].first => "hook-observatory"
+    bin.install "hook-observatory"
+    libexec.install "install.sh", "config.example.yaml"
+    (bin/"hook-observatory-setup").write <<~SH
+      #!/bin/bash
+      exec "#{opt_libexec}/install.sh" --binary "#{opt_bin}/hook-observatory" "$@"
+    SH
   end
 
   def caveats
     <<~EOS
-      hook-observatory v0.2.1 ships a Go binary (replaces the Python dispatcher
-      shipped in v0.1.0). v0.2.1 restores the MCP server interface dropped
-      during the v0.2.0 rewrite — see `hook-observatory serve`.
+      Register the hooks in ~/.claude/settings.json, and run it again after each upgrade:
+        hook-observatory-setup
 
-      To register hooks into ~/.claude/settings.json, clone the source repo and
-      run the installer script:
+      Your settings: ~/.hook-observatory/config.yaml
+      Remove the hooks before uninstalling:
+        hook-observatory-setup --uninstall
 
-        git clone https://github.com/operonlab/hook-observatory.git
-        cd hook-observatory
-        ./install.sh --binary "#{bin}/hook-observatory"
-
-      Or fetch install.sh directly:
-
-        curl -fsSL https://raw.githubusercontent.com/operonlab/hook-observatory/main/install.sh -o /tmp/hook-install.sh
-        bash /tmp/hook-install.sh --binary "#{bin}/hook-observatory"
-
-      To remove:
-        ./install.sh --uninstall
-
-      If you previously had the Python version installed (v0.1.0),
-      settings.json entries calling python3 dispatcher.py should be removed
-      before installing this binary. The install.sh script handles this
-      automatically.
+      Upgrading from 0.2.1: the MCP server (`hook-observatory serve`) is gone.
     EOS
   end
 
   test do
-    # hook-observatory reads JSON event on stdin; --help isn't supported, so the
-    # binary's "no input" path is the test signal.
-    assert_predicate bin/"hook-observatory", :exist?
-    assert_predicate bin/"hook-observatory", :executable?
-
-    # MCP server smoke test: handshake should respond on stdout.
-    require "open3"
-    init = <<~JSON.strip
-      {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"brew-test","version":"0"}}}
-    JSON
-    out, _, _ = Open3.capture3(bin/"hook-observatory", "serve", stdin_data: init + "\n")
-    assert_match(/"serverInfo"/, out)
-    assert_match(/"hook-observatory"/, out)
+    assert_match version.to_s, shell_output("#{bin}/hook-observatory --version")
+    payload = '{"tool_name":"Bash","tool_input":{"command":"rm -rf ~/"}}'
+    assert_match '"decision":"block"', pipe_output("#{bin}/hook-observatory PreToolUse", payload)
+    system bin/"hook-observatory-setup"
+    assert_path_exists testpath/".hook-observatory/config.yaml"
+    assert_match "PreToolUse", (testpath/".claude/settings.json").read
   end
 end
