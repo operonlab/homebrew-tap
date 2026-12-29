@@ -1,26 +1,26 @@
 class Phonofix < Formula
   desc "Fix misheard names in transcripts by comparing how they sound"
   homepage "https://github.com/operonlab/phonofix"
-  version "0.2.0"
+  version "0.2.1"
   license all_of: ["MIT", "BSD-2-Clause", "Apache-2.0", "NAIST-2003"]
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/operonlab/phonofix/releases/download/cli-v0.2.0/phonofix-0.2.0-darwin-arm64.tar.gz"
-      sha256 "c8d6b61eb9eaf443b04f5ea46bbc37d2bd7bee18afb042f7876a52de3f246566"
+      url "https://github.com/operonlab/phonofix/releases/download/cli-v0.2.1/phonofix-0.2.1-darwin-arm64.tar.gz"
+      sha256 "0139b499d0180412abfdf66fd78b57b75830efff4d5c7f1c287384b35c1bbbce"
     else
-      url "https://github.com/operonlab/phonofix/releases/download/cli-v0.2.0/phonofix-0.2.0-darwin-amd64.tar.gz"
-      sha256 "dc651ccfb3b439ea1be9e700499b543d29316078c8c2cdedd2540bb53c83d349"
+      url "https://github.com/operonlab/phonofix/releases/download/cli-v0.2.1/phonofix-0.2.1-darwin-amd64.tar.gz"
+      sha256 "55102f1ff7269cf3a7746b7ad48195db41a1def3a0ef696cfa777a38ceeba913"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/operonlab/phonofix/releases/download/cli-v0.2.0/phonofix-0.2.0-linux-arm64.tar.gz"
-      sha256 "d867147aba4ef1e0e5fcb5959dd19f2a2e703264b810e897ab247f0de982715d"
+      url "https://github.com/operonlab/phonofix/releases/download/cli-v0.2.1/phonofix-0.2.1-linux-arm64.tar.gz"
+      sha256 "543193e56000857941bf2dfbef4260d35dcb7983b79fc2ab6641b19fc3ee712e"
     else
-      url "https://github.com/operonlab/phonofix/releases/download/cli-v0.2.0/phonofix-0.2.0-linux-amd64.tar.gz"
-      sha256 "83dacb44419d35fa0d29d6a613c96c6224c38e806c717bc054829b56509e486b"
+      url "https://github.com/operonlab/phonofix/releases/download/cli-v0.2.1/phonofix-0.2.1-linux-amd64.tar.gz"
+      sha256 "8a369994c3b7b284511c7c5a2acd7b4668556c7450a15024334f87e6b376870f"
     end
   end
 
