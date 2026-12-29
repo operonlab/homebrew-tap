@@ -1,26 +1,26 @@
 class BopomofoFix < Formula
   desc "Recover accidental Daqian Bopomofo typing while keeping original input intact"
   homepage "https://github.com/operonlab/bopomofo-fix"
-  version "0.3.1"
+  version "0.3.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/operonlab/bopomofo-fix/releases/download/v0.3.1/bopomofo-fix-0.3.1-darwin-arm64.tar.gz"
-      sha256 "fbe4a14f710cc9cc96be00c987f87ba77f3f40dd4e861d8cc87a8c893098828e"
+      url "https://github.com/operonlab/bopomofo-fix/releases/download/v0.3.2/bopomofo-fix-0.3.2-darwin-arm64.tar.gz"
+      sha256 "8b3ae335cac0b48a75f346cca2e315b0aff0fe10a341ff24318ebed67ae8992a"
     else
-      url "https://github.com/operonlab/bopomofo-fix/releases/download/v0.3.1/bopomofo-fix-0.3.1-darwin-amd64.tar.gz"
-      sha256 "49248330c4d4f077a0b6e564b3d788fdeaf510ab2b6627003dfa549f636c10e5"
+      url "https://github.com/operonlab/bopomofo-fix/releases/download/v0.3.2/bopomofo-fix-0.3.2-darwin-amd64.tar.gz"
+      sha256 "0bb8775270628a0a5f9cfb54775398abc0af9773c012ee26e16194e06736d01a"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/operonlab/bopomofo-fix/releases/download/v0.3.1/bopomofo-fix-0.3.1-linux-arm64.tar.gz"
-      sha256 "ca1fc8bb9fed5f4e7ab239d43dbda43b718c6315d191c6baf32d6be6f3a2e79a"
+      url "https://github.com/operonlab/bopomofo-fix/releases/download/v0.3.2/bopomofo-fix-0.3.2-linux-arm64.tar.gz"
+      sha256 "96efa4c60e2ee6448a85985b22cbc9388d898a627eb1e7bba28306093fb7a020"
     else
-      url "https://github.com/operonlab/bopomofo-fix/releases/download/v0.3.1/bopomofo-fix-0.3.1-linux-amd64.tar.gz"
-      sha256 "6c0fe8047e7b5aa110689c2af1efd8171bc129f4fcbe1d3bbdc6cf911786e9a1"
+      url "https://github.com/operonlab/bopomofo-fix/releases/download/v0.3.2/bopomofo-fix-0.3.2-linux-amd64.tar.gz"
+      sha256 "61aa8cfa6762ffc585427162b8e7c28caa7a610e1627697376e3a4528a0095ad"
     end
   end
 
@@ -43,6 +43,7 @@ class BopomofoFix < Formula
     assert_match version.to_s, shell_output("#{bin}/bopomofo-fix --version")
     assert_match "ㄋㄧˇ ㄏㄠˇ", pipe_output("#{bin}/bopomofo-fix", "su3cl3\n")
     assert_match "ni3 hao3", pipe_output("#{bin}/bopomofo-fix --pinyin", "su3cl3\n")
+    assert_match "zhan4", pipe_output("#{bin}/bopomofo-fix --pinyin", "w961o3tk 504\n")
     assert_match "Claude Code", shell_output("#{bin}/bopomofo-fix init --list")
     payload = '{"prompt":"幫我修一下 ji3ul4 謝謝"}'
     assert_match "ㄨㄛˇ ㄧㄠˋ", pipe_output("#{bin}/bopomofo-fix --hook", payload)
