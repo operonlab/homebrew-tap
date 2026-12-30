@@ -1,6 +1,6 @@
 cask "runon" do
-  version "0.2.0"
-  sha256 "a1266763173252c5926213c6a5ca265175722a7893e920e19761d9490028a2f0"
+  version "0.2.1"
+  sha256 "b6abc362fc208a6d8f8a53334251b45ff0ee46a6c6699e8ba5fde33114da9f5f"
 
   url "https://github.com/operonlab/runon/releases/download/v#{version}/Runon-#{version}.dmg"
   name "Runon"
